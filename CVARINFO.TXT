@@ -1,0 +1,200 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+user bool uaw_hide_hud_weapon = true;
+user float uaw_eye_offset = 0.0;
+user float uaw_pitch_scale = 1.0;
+
+user float uaw_wpn_x_angle = 7;
+user bool uaw_slot_x_angle = false;
+user float uaw_slot1_x_angle = 7;
+user float uaw_slot2_x_angle = 7;
+user float uaw_slot3_x_angle = 7;
+user float uaw_slot4_x_angle = 7;
+user float uaw_slot5_x_angle = 7;
+user float uaw_slot6_x_angle = 7;
+user float uaw_slot7_x_angle = 7;
+user float uaw_slot8_x_angle = 7;
+user float uaw_slot9_x_angle = 7;
+
+user float uaw_wpn_y_angle = 8;
+user bool uaw_slot_y_angle = false;
+user float uaw_slot1_y_angle = 8;
+user float uaw_slot2_y_angle = 8;
+user float uaw_slot3_y_angle = 8;
+user float uaw_slot4_y_angle = 8;
+user float uaw_slot5_y_angle = 8;
+user float uaw_slot6_y_angle = 8;
+user float uaw_slot7_y_angle = 8;
+user float uaw_slot8_y_angle = 8;
+user float uaw_slot9_y_angle = 8;
+
+user float uaw_bob_damp = 0.9;
+
+user bool uaw_shoot_from_weapon = true;
+user float uaw_prj_z_offset = 2.5;
+user bool uaw_slot_prj_z = false;
+user float uaw_slot1_prj_z = 2.5;
+user float uaw_slot2_prj_z = 2.5;
+user float uaw_slot3_prj_z = 2.5;
+user float uaw_slot4_prj_z = 2.5;
+user float uaw_slot5_prj_z = 2.5;
+user float uaw_slot6_prj_z = 2.5;
+user float uaw_slot7_prj_z = 2.5;
+user float uaw_slot8_prj_z = 2.5;
+user float uaw_slot9_prj_z = 2.5;
+
+user float uaw_prj_y_offset = 5.0;
+user bool uaw_slot_prj_y = false;
+user float uaw_slot1_prj_y = 5.0;
+user float uaw_slot2_prj_y = 5.0;
+user float uaw_slot3_prj_y = 5.0;
+user float uaw_slot4_prj_y = 5.0;
+user float uaw_slot5_prj_y = 5.0;
+user float uaw_slot6_prj_y = 5.0;
+user float uaw_slot7_prj_y = 5.0;
+user float uaw_slot8_prj_y = 5.0;
+user float uaw_slot9_prj_y = 5.0;
+
+user float uaw_prj_x_offset = 0.5;
+user bool uaw_slot_prj_x = false;
+user float uaw_slot1_prj_x = 0.5;
+user float uaw_slot2_prj_x = 0.5;
+user float uaw_slot3_prj_x = 0.5;
+user float uaw_slot4_prj_x = 0.5;
+user float uaw_slot5_prj_x = 0.5;
+user float uaw_slot6_prj_x = 0.5;
+user float uaw_slot7_prj_x = 0.5;
+user float uaw_slot8_prj_x = 0.5;
+user float uaw_slot9_prj_x = 0.5;
+
+user bool uaw_switch_anim = true;
+user bool uaw_reload_anim = true;
+user float uaw_switch_speed = 0.3;
+user float uaw_switch_drop = 8;
+user float uaw_switch_pitch = 25;
+
+user bool uaw_slot_enable = true;
+user bool uaw_slot1_enable = true;
+user bool uaw_slot2_enable = true;
+user bool uaw_slot3_enable = true;
+user bool uaw_slot4_enable = true;
+user bool uaw_slot5_enable = true;
+user bool uaw_slot6_enable = true;
+user bool uaw_slot7_enable = true;
+user bool uaw_slot8_enable = true;
+user bool uaw_slot9_enable = true;
+
+user float uaw_wpn_z_offset = 18;
+user bool uaw_slot_forward = true;
+user float uaw_slot1_z = 19;
+user float uaw_slot2_z = 13;
+user float uaw_slot3_z = 15;
+user float uaw_slot4_z = 13;
+user float uaw_slot5_z = 19;
+user float uaw_slot6_z = 17;
+user float uaw_slot7_z = 12;
+user float uaw_slot8_z = 19;
+user float uaw_slot9_z = 19;
+
+user float uaw_wpn_x_offset = 7;
+user bool uaw_slot_x = true;
+user float uaw_slot1_x = 7;
+user float uaw_slot2_x = 7;
+user float uaw_slot3_x = 7;
+user float uaw_slot4_x = 7;
+user float uaw_slot5_x = 7;
+user float uaw_slot6_x = 7;
+user float uaw_slot7_x = 7;
+user float uaw_slot8_x = 7;
+user float uaw_slot9_x = 7;
+
+user float uaw_wpn_y_offset = -9;
+user bool uaw_slot_y = true;
+user float uaw_slot1_y = -9;
+user float uaw_slot2_y = -9;
+user float uaw_slot3_y = -9;
+user float uaw_slot4_y = -9;
+user float uaw_slot5_y = -9;
+user float uaw_slot6_y = -9;
+user float uaw_slot7_y = -9;
+user float uaw_slot8_y = -9;
+user float uaw_slot9_y = -9;
+
+user float uaw_scale = 0.35;
+user bool uaw_slot_scale = true;
+user float uaw_slot1_scale = 0.32;
+user float uaw_slot2_scale = 0.33;
+user float uaw_slot3_scale = 0.31;
+user float uaw_slot4_scale = 0.34;
+user float uaw_slot5_scale = 0.32;
+user float uaw_slot6_scale = 0.33;
+user float uaw_slot7_scale = 0.30;
+user float uaw_slot8_scale = 0.36;
+user float uaw_slot9_scale = 0.35;
+
+user bool uaw_fake_3d = true;
+user float uaw_3d_thickness = 0.15;
+user bool uaw_slot_thickness = true;
+user float uaw_slot1_thick = 0.14;
+user float uaw_slot2_thick = 0.10;
+user float uaw_slot3_thick = 0.16;
+user float uaw_slot4_thick = 0.32;
+user float uaw_slot5_thick = 0.24;
+user float uaw_slot6_thick = 0.32;
+user float uaw_slot7_thick = 0.33;
+user float uaw_slot8_thick = 0.33;
+user float uaw_slot9_thick = 0.37;
+
+user float uaw_recoil_kick = 8;
+user float uaw_recoil_pitch = 15;
+user float uaw_recoil_speed = 0.40;
+user int uaw_recoil_delay = 2;
+user bool uaw_slot_recoil = true;
+
+user float uaw_slot1_kick = 4.0;
+user float uaw_slot1_pitch = 8;
+user float uaw_slot2_kick = 6.0;
+user float uaw_slot2_pitch = 12;
+user float uaw_slot3_kick = 11.0;
+user float uaw_slot3_pitch = 22;
+user float uaw_slot4_kick = 6.5;
+user float uaw_slot4_pitch = 12;
+user float uaw_slot5_kick = 14.0;
+user float uaw_slot5_pitch = 25;
+user float uaw_slot6_kick = 8.0;
+user float uaw_slot6_pitch = 15;
+user float uaw_slot7_kick = 16.0;
+user float uaw_slot7_pitch = 30;
+user float uaw_slot8_kick = 8.0;
+user float uaw_slot8_pitch = 15;
+user float uaw_slot9_kick = 8.0;
+user float uaw_slot9_pitch = 15;
+
+user bool uaw_flip_x = true;
+user bool uaw_flip_y = false;
+user bool uaw_slot_flip = true;
+
+user bool uaw_slot1_flip_x = true;
+user bool uaw_slot1_flip_y = false;
+user bool uaw_slot2_flip_x = true;
+user bool uaw_slot2_flip_y = false;
+user bool uaw_slot3_flip_x = true;
+user bool uaw_slot3_flip_y = false;
+user bool uaw_slot4_flip_x = true;
+user bool uaw_slot4_flip_y = false;
+user bool uaw_slot5_flip_x = true;
+user bool uaw_slot5_flip_y = false;
+user bool uaw_slot6_flip_x = true;
+user bool uaw_slot6_flip_y = false;
+user bool uaw_slot7_flip_x = true;
+user bool uaw_slot7_flip_y = false;
+user bool uaw_slot8_flip_x = true;
+user bool uaw_slot8_flip_y = false;
+user bool uaw_slot9_flip_x = true;
+user bool uaw_slot9_flip_y = false;
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================

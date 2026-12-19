@@ -1,0 +1,667 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+version "4.10"
+
+class FlatWeaponLayer : Actor
+{
+	Default
+	{
+		+NOINTERACTION;
+		+NOGRAVITY;
+		+WALLSPRITE;
+		+ROLLSPRITE;
+		+INTERPOLATEANGLES;
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A -1;
+		Stop;
+	}
+}
+
+class FlatWeapon : Actor
+{
+	PlayerPawn owner;
+	FlatWeaponLayer layers[20];
+
+	double recoilBack, recoilPitch;
+	double pendingKick, pendingPitch;
+	int pendingRecoilTimer;
+
+	double switchProgress;
+	double reloadProgress;
+	Weapon displayedWpn;
+	Weapon prevWpn;
+	State prevState;
+	int prevAmmo1, prevAmmo2, prevTics;
+
+	Default
+	{
+		+NOINTERACTION;
+		+NOGRAVITY;
+		+WALLSPRITE;
+		+ROLLSPRITE;
+		+INTERPOLATEANGLES;
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A -1;
+		Stop;
+	}
+
+	override void OnDestroy()
+	{
+		for (int i = 0; i < 20; i++)
+		{
+			if (layers[i]) layers[i].Destroy();
+		}
+		super.OnDestroy();
+	}
+
+	double GetCV(string name, double def)
+	{
+		if (!owner || !owner.player) return def;
+		let cv = CVar.GetCVar(name, owner.player);
+		return cv ? cv.GetFloat() : def;
+	}
+
+	void HideModel()
+	{
+		bInvisible = true;
+		for (int i = 0; i < 20; i++)
+		{
+			if (layers[i]) layers[i].bInvisible = true;
+		}
+	}
+
+	bool HasValidFloorSprite(Weapon wpn)
+	{
+		if (!wpn) return false;
+		State st = wpn.FindState("Spawn");
+		int tntIndex = GetSpriteIndex("TNT1");
+		if (st && st.sprite != tntIndex)
+		{
+			TextureID tex = st.GetSpriteTexture(0);
+			if (tex.IsValid()) return true;
+		}
+		return false;
+	}
+
+	bool IsWeaponReloading(Weapon wpn, PSprite psp)
+	{
+		if (!wpn || !psp || !psp.CurState) return false;
+
+		State relStart = wpn.FindState("Reload");
+		if (!relStart) return false;
+
+		State readyStart = wpn.FindState("Ready");
+		State deselStart = wpn.FindState("Deselect");
+		State selStart   = wpn.FindState("Select");
+		State fireStart  = wpn.FindState("Fire");
+		State altStart   = wpn.FindState("AltFire");
+
+		State st = relStart;
+		for (int i = 0; i < 128 && st != null; i++)
+		{
+			if (i > 0 && (st == readyStart || st == deselStart || st == selStart || st == fireStart || st == altStart))
+				break;
+
+			if (psp.CurState == st)
+				return true;
+
+			st = st.NextState;
+		}
+
+		return false;
+	}
+
+	int GetWeaponSlot(PlayerInfo p, Weapon wpn)
+	{
+		if (!p || !wpn) return -1;
+
+		bool found;
+		int s, idx;
+		[found, s, idx] = p.weapons.LocateWeapon(wpn.GetClass());
+
+		if (found)
+			return s;
+		if (wpn.SlotNumber >= 0)
+			return wpn.SlotNumber;
+
+		return -1;
+	}
+
+	bool IsSlotEnabled(PlayerInfo p, Weapon wpn)
+	{
+		if (!p || !wpn) return false;
+		if (GetCV("uaw_slot_enable", 1) <= 0) return true;
+
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_enable", slot), 1.0) > 0;
+		}
+		return true;
+	}
+
+	bool CanRenderAsFlat(PlayerInfo p, Weapon wpn)
+	{
+		return HasValidFloorSprite(wpn) && IsSlotEnabled(p, wpn);
+	}
+
+	double GetSlotForward(PlayerInfo p, Weapon wpn, double defForward)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_z", slot), defForward);
+		}
+		return defForward;
+	}
+
+	double GetSlotRight(PlayerInfo p, Weapon wpn, double defRight)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_x", slot), defRight);
+		}
+		return defRight;
+	}
+
+	double GetSlotHeight(PlayerInfo p, Weapon wpn, double defHeight)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_y", slot), defHeight);
+		}
+		return defHeight;
+	}
+
+	double GetSlotXAngle(PlayerInfo p, Weapon wpn, double defXAngle)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_x_angle", slot), defXAngle);
+		}
+		return defXAngle;
+	}
+
+	double GetSlotYAngle(PlayerInfo p, Weapon wpn, double defYAngle)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_y_angle", slot), defYAngle);
+		}
+		return defYAngle;
+	}
+
+	double GetSlotPrjX(PlayerInfo p, Weapon wpn, double defPrjX)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_prj_x", slot), defPrjX);
+		}
+		return defPrjX;
+	}
+
+	double GetSlotPrjY(PlayerInfo p, Weapon wpn, double defPrjY)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_prj_y", slot), defPrjY);
+		}
+		return defPrjY;
+	}
+
+	double GetSlotPrjZ(PlayerInfo p, Weapon wpn, double defPrjZ)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_prj_z", slot), defPrjZ);
+		}
+		return defPrjZ;
+	}
+
+	double GetSlotScale(PlayerInfo p, Weapon wpn, double defScale)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_scale", slot), defScale);
+		}
+		return defScale;
+	}
+
+	double GetSlotThickness(PlayerInfo p, Weapon wpn, double defThickness)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_thick", slot), defThickness);
+		}
+		return defThickness;
+	}
+
+	bool GetSlotFlipX(PlayerInfo p, Weapon wpn, bool defFlipX)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_flip_x", slot), defFlipX ? 1.0 : 0.0) > 0;
+		}
+		return defFlipX;
+	}
+
+	bool GetSlotFlipY(PlayerInfo p, Weapon wpn, bool defFlipY)
+	{
+		int slot = GetWeaponSlot(p, wpn);
+		if (slot >= 1 && slot <= 9)
+		{
+			return GetCV(String.Format("uaw_slot%d_flip_y", slot), defFlipY ? 1.0 : 0.0) > 0;
+		}
+		return defFlipY;
+	}
+
+	Vector3 GetMuzzlePos()
+	{
+		if (!owner || !owner.player) return Pos;
+
+		let p = owner.player;
+		double animProgress = max(switchProgress, reloadProgress);
+		double swPitch = (GetCV("uaw_switch_anim", 1) > 0 || GetCV("uaw_reload_anim", 1) > 0) ? (animProgress * GetCV("uaw_switch_pitch", 90.0)) : 0.0;
+		double baseXAngle = GetCV("uaw_wpn_x_angle", 7.0);
+		double activeXAngle = GetCV("uaw_slot_x_angle", 0) > 0 ? GetSlotXAngle(p, displayedWpn, baseXAngle) : baseXAngle;
+		double baseYAngle = GetCV("uaw_wpn_y_angle", 8.0);
+		double activeYAngle = GetCV("uaw_slot_y_angle", 0) > 0 ? GetSlotYAngle(p, displayedWpn, baseYAngle) : baseYAngle;
+		double yaw = owner.Angle + activeXAngle;
+		double pitch = owner.Pitch - activeYAngle - recoilPitch + swPitch;
+
+		double baseScale = GetCV("uaw_scale", 0.40);
+		double scaleVal = GetCV("uaw_slot_scale", 1) > 0 ? GetSlotScale(p, displayedWpn, baseScale) : baseScale;
+
+		double cp = cos(pitch);
+		double sp = -sin(pitch);
+
+		Vector3 fwd      = (cos(yaw) * cp, sin(yaw) * cp, sp);
+		Vector3 up       = (-cos(yaw) * sp, -sin(yaw) * sp, cp);
+		Vector3 rightVec = (sin(yaw), -cos(yaw), 0.0);
+
+		int w = 24, h = 12;
+		TextureID tex = CurState.GetSpriteTexture(0);
+		if (tex.IsValid()) [w, h] = TexMan.GetSize(tex);
+
+		double basePrjZ   = GetCV("uaw_prj_z_offset", 2.5);
+		double activePrjZ = GetCV("uaw_slot_prj_z", 0) > 0 ? GetSlotPrjZ(p, displayedWpn, basePrjZ) : basePrjZ;
+		double basePrjX   = GetCV("uaw_prj_x_offset", 0.5);
+		double activePrjX = GetCV("uaw_slot_prj_x", 0) > 0 ? GetSlotPrjX(p, displayedWpn, basePrjX) : basePrjX;
+		double basePrjY   = GetCV("uaw_prj_y_offset", 5.0);
+		double activePrjY = GetCV("uaw_slot_prj_y", 0) > 0 ? GetSlotPrjY(p, displayedWpn, basePrjY) : basePrjY;
+
+		double distFwd   = w * scaleVal * activePrjZ;
+		double distRight = activePrjX;
+		double distUp    = (h * 0.5 + activePrjY) * scaleVal;
+
+		return Pos + fwd * distFwd + rightVec * distRight + up * distUp;
+	}
+
+	override void Tick()
+	{
+		super.Tick();
+
+		if (!owner || !owner.player || owner.Health <= 0)
+		{
+			Destroy();
+			return;
+		}
+
+		let p = owner.player;
+		let targetWpn = p.ReadyWeapon;
+		int tntIndex = GetSpriteIndex("TNT1");
+
+		let psp = p.FindPSprite(PSP_WEAPON);
+
+		bool switchAnim = GetCV("uaw_switch_anim", 1) > 0;
+		double switchSpd = GetCV("uaw_switch_speed", 0.22);
+
+		if (!switchAnim)
+		{
+			displayedWpn = targetWpn;
+			switchProgress = 0.0;
+		}
+		else
+		{
+			if (displayedWpn != targetWpn)
+			{
+				pendingRecoilTimer = 0;
+				if (!CanRenderAsFlat(p, displayedWpn))
+				{
+					displayedWpn = targetWpn;
+					switchProgress = CanRenderAsFlat(p, targetWpn) ? 1.0 : 0.0;
+				}
+				else
+				{
+					switchProgress += switchSpd;
+					if (switchProgress >= 1.0)
+					{
+						switchProgress = 1.0;
+						displayedWpn = targetWpn;
+					}
+				}
+			}
+			else if (switchProgress > 0.0)
+			{
+				switchProgress = max(0.0, switchProgress - switchSpd);
+			}
+		}
+
+		bool reloadAnim = GetCV("uaw_reload_anim", 1) > 0;
+		if (!reloadAnim || displayedWpn != targetWpn)
+		{
+			reloadProgress = 0.0;
+		}
+		else
+		{
+			if (IsWeaponReloading(displayedWpn, psp))
+				reloadProgress = min(1.0, reloadProgress + switchSpd);
+			else
+				reloadProgress = max(0.0, reloadProgress - switchSpd);
+		}
+
+		if (!CanRenderAsFlat(p, displayedWpn))
+		{
+			HideModel();
+			prevWpn = displayedWpn;
+			return;
+		}
+
+		if (GetCV("uaw_hide_hud_weapon", 1) > 0)
+		{
+			for (PSprite ps = p.psprites; ps != null; ps = ps.Next)
+			{
+				if (ps.Caller == targetWpn || ps.Caller == displayedWpn || ps.ID == PSP_WEAPON || ps.ID == PSP_FLASH)
+				{
+					ps.sprite = tntIndex;
+				}
+			}
+		}
+
+		bInvisible = false;
+		State st = displayedWpn.FindState("Spawn");
+
+		if (psp && psp.CurState != prevState)
+		{
+			int a1 = displayedWpn.Ammo1 ? displayedWpn.Ammo1.Amount : -1;
+			int a2 = displayedWpn.Ammo2 ? displayedWpn.Ammo2.Amount : -1;
+
+			if (displayedWpn == prevWpn && displayedWpn == targetWpn && switchProgress < 0.2 && reloadProgress < 0.2)
+			{
+				bool fired = (a1 != -1 && a1 < prevAmmo1) || (a2 != -1 && a2 < prevAmmo2);
+
+				if (!fired)
+				{
+					State sFire = displayedWpn.FindState("Fire");
+					State sAlt  = displayedWpn.FindState("AltFire");
+					if ((psp.CurState == sFire || psp.CurState == sAlt) && (psp.CurState != prevState || psp.Tics > prevTics))
+						fired = true;
+				}
+
+				if (fired)
+				{
+					double kick = GetCV("uaw_recoil_kick", 8.0);
+					double rPitch = GetCV("uaw_recoil_pitch", 15.0);
+
+					if (GetCV("uaw_slot_recoil", 1) > 0)
+					{
+						int slot = GetWeaponSlot(p, displayedWpn);
+						if (slot >= 1 && slot <= 9)
+						{
+							kick = GetCV(String.Format("uaw_slot%d_kick", slot), kick);
+							rPitch = GetCV(String.Format("uaw_slot%d_pitch", slot), rPitch);
+						}
+					}
+
+					int delay = int(GetCV("uaw_recoil_delay", 2));
+					if (delay <= 0)
+					{
+						recoilBack  = min(recoilBack + kick * 0.7, kick * 1.4);
+						recoilPitch = min(recoilPitch + rPitch * 0.7, rPitch * 1.4);
+					}
+					else
+					{
+						pendingKick = kick;
+						pendingPitch = rPitch;
+						pendingRecoilTimer = delay;
+					}
+				}
+			}
+
+			prevWpn = displayedWpn;
+			prevAmmo1 = a1;
+			prevAmmo2 = a2;
+			prevState = psp.CurState;
+			prevTics = psp.Tics;
+		}
+
+		if (pendingRecoilTimer > 0)
+		{
+			pendingRecoilTimer--;
+			if (pendingRecoilTimer == 0)
+			{
+				recoilBack  = min(recoilBack + pendingKick * 0.7, pendingKick * 1.4);
+				recoilPitch = min(recoilPitch + pendingPitch * 0.7, pendingPitch * 1.4);
+			}
+		}
+
+		double recSpd = GetCV("uaw_recoil_speed", 0.40);
+		recoilBack  *= (1.0 - recSpd);
+		recoilPitch *= (1.0 - recSpd);
+		if (recoilBack < 0.01) recoilBack = 0;
+		if (recoilPitch < 0.01) recoilPitch = 0;
+
+		sprite = st.sprite;
+		frame = st.frame;
+
+		double baseSc = GetCV("uaw_scale", 0.40);
+		double sc     = GetCV("uaw_slot_scale", 1) > 0 ? GetSlotScale(p, displayedWpn, baseSc) : baseSc;
+		bool baseFlipX = GetCV("uaw_flip_x", 1) > 0;
+		bool baseFlipY = GetCV("uaw_flip_y", 0) > 0;
+		bool slotFlip  = GetCV("uaw_slot_flip", 1) > 0;
+		bool flipX     = slotFlip ? GetSlotFlipX(p, displayedWpn, baseFlipX) : baseFlipX;
+		bool flipY     = slotFlip ? GetSlotFlipY(p, displayedWpn, baseFlipY) : baseFlipY;
+
+		Scale = (sc, sc);
+		bSpriteFlip = flipX;
+		bYFlip = flipY;
+
+		double activeProg = max(switchAnim ? switchProgress : 0.0, reloadAnim ? reloadProgress : 0.0);
+		double smoothSw = activeProg * activeProg * (3.0 - 2.0 * activeProg);
+		double swDrop   = smoothSw * GetCV("uaw_switch_drop", 10.0);
+		double swPitch  = smoothSw * GetCV("uaw_switch_pitch", 90.0);
+
+		double baseRight   = GetCV("uaw_wpn_x_offset", 7.0);
+		double right       = GetCV("uaw_slot_x", 1) > 0 ? GetSlotRight(p, displayedWpn, baseRight) : baseRight;
+		double baseFwd     = GetCV("uaw_wpn_z_offset", 19.0);
+		double activeFwd   = GetCV("uaw_slot_forward", 1) > 0 ? GetSlotForward(p, displayedWpn, baseFwd) : baseFwd;
+		double fwd         = activeFwd - recoilBack;
+		double baseHeight  = GetCV("uaw_wpn_y_offset", -11.0);
+		double heightOff   = GetCV("uaw_slot_y", 1) > 0 ? GetSlotHeight(p, displayedWpn, baseHeight) : baseHeight;
+		double eyeOff      = GetCV("uaw_eye_offset", 0.0);
+		double baseXAngle  = GetCV("uaw_wpn_x_angle", 7.0);
+		double angOff      = GetCV("uaw_slot_x_angle", 0) > 0 ? GetSlotXAngle(p, displayedWpn, baseXAngle) : baseXAngle;
+		double baseYAngle  = GetCV("uaw_wpn_y_angle", 8.0);
+		double pitchOff    = GetCV("uaw_slot_y_angle", 0) > 0 ? GetSlotYAngle(p, displayedWpn, baseYAngle) : baseYAngle;
+		double bobDamp     = GetCV("uaw_bob_damp", 0.8);
+
+		double effPitch = owner.Pitch * GetCV("uaw_pitch_scale", 1.0);
+		double cp = cos(effPitch);
+		double sp = -sin(effPitch);
+
+		double vOff = heightOff - swDrop;
+		double locFwd = fwd * cp - vOff * sp;
+		double locUp  = fwd * sp + vOff * cp;
+
+		Vector2 xyOff = AngleToVector(owner.Angle - 90.0, right) + AngleToVector(owner.Angle, locFwd);
+		double curViewHeight = owner.ViewHeight * p.crouchfactor;
+		double bobZ = p.viewz - (owner.Pos.Z + curViewHeight);
+		double finalZ = owner.Pos.Z + curViewHeight + eyeOff + locUp + bobZ * bobDamp;
+
+		SetOrigin((owner.Pos.X + xyOff.X, owner.Pos.Y + xyOff.Y, finalZ), true);
+		Angle = owner.Angle + 90.0 + angOff;
+
+		double totPitch = owner.Pitch - pitchOff - recoilPitch + swPitch;
+		Roll = -totPitch;
+
+		bool fake3D = GetCV("uaw_fake_3d", 1) > 0;
+		double baseThickness = GetCV("uaw_3d_thickness", 0.15);
+		double activeThickness = GetCV("uaw_slot_thickness", 1) > 0 ? GetSlotThickness(p, displayedWpn, baseThickness) : baseThickness;
+		double step = activeThickness * sc;
+		Vector2 stepVec = AngleToVector(owner.Angle - 90.0 + angOff, step);
+
+		for (int i = 0; i < 20; i++)
+		{
+			if (!fake3D)
+			{
+				if (layers[i])
+				{
+					layers[i].Destroy();
+					layers[i] = null;
+				}
+				continue;
+			}
+
+			if (!layers[i])
+				layers[i] = FlatWeaponLayer(Spawn("FlatWeaponLayer", Pos));
+
+			let lr = layers[i];
+			if (lr)
+			{
+				lr.bInvisible = false;
+				lr.sprite = sprite;
+				lr.frame = frame;
+				lr.Scale = Scale;
+				lr.bSpriteFlip = bSpriteFlip;
+				lr.bYFlip = bYFlip;
+				lr.Angle = Angle;
+				lr.Roll = Roll;
+
+				int mult = i + 1;
+				lr.SetOrigin((Pos.X + stepVec.X * mult, Pos.Y + stepVec.Y * mult, Pos.Z), true);
+			}
+		}
+	}
+}
+
+class FlatWeaponHandler : EventHandler
+{
+	FlatWeapon wpnActors[MAXPLAYERS];
+
+	override void WorldTick()
+	{
+		for (int i = 0; i < MAXPLAYERS; i++)
+		{
+			if (!playeringame[i] || !players[i].mo || players[i].mo.Health <= 0)
+				continue;
+
+			if (!wpnActors[i])
+			{
+				let fw = FlatWeapon(Actor.Spawn("FlatWeapon", players[i].mo.Pos));
+				if (fw)
+				{
+					fw.owner = players[i].mo;
+					wpnActors[i] = fw;
+				}
+			}
+		}
+	}
+
+	override void WorldThingSpawned(WorldEvent e)
+	{
+		let th = e.Thing;
+		if (!th) return;
+
+		PlayerPawn pmo = null;
+		if (th.Target && th.Target.player)
+			pmo = PlayerPawn(th.Target);
+		else if (th.Master && th.Master.player)
+			pmo = PlayerPawn(th.Master);
+
+		if (!pmo) return;
+
+		let cv = CVar.GetCVar("uaw_shoot_from_weapon", pmo.player);
+		if (cv && !cv.GetBool()) return;
+
+		let fw = wpnActors[pmo.PlayerNumber()];
+		if (!fw || fw.bInvisible) return;
+
+		Vector3 muzzle = fw.GetMuzzlePos();
+
+		if (th.bMissile)
+		{
+			if (th.Distance3D(pmo) > 64.0) return;
+
+			if (th.Damage <= 0 && th.Vel.Length() < 1.0 && !th.bRipper && th.GetClassName() != 'Tracer') return;
+
+			FLineTraceData tr;
+			pmo.LineTrace(pmo.Angle, 8192.0, pmo.Pitch, offsetz: pmo.player.viewz - pmo.Pos.Z, data: tr);
+
+			Vector3 diff = tr.HitLocation - muzzle;
+			double dist = diff.Length();
+
+			if (dist > 1.0)
+			{
+				Vector3 dir = diff / dist;
+				double spd = th.Vel.Length();
+
+				th.SetOrigin(muzzle, false);
+				if (spd > 0.0)
+				{
+					th.Vel = dir * spd;
+				}
+				th.Angle = atan2(dir.Y, dir.X);
+				th.Pitch = -asin(dir.Z);
+			}
+		}
+		else if (th.bPuffOnActors || th is "BulletPuff" || th.GetClassName() == 'BlankPuff')
+		{
+			Vector3 diff = th.Pos - muzzle;
+			double dist = diff.Length();
+
+			if (dist > 8.0 && dist < 4096.0)
+			{
+				int steps = clamp(int(dist / 12.0), 1, 80);
+				for (int s = 1; s < steps; s++)
+				{
+					Vector3 pPos = muzzle + diff * (double(s) / steps);
+					fw.A_SpawnParticle("FFEE88", SPF_FULLBRIGHT, 2, 2.5, 0, pPos.X - fw.Pos.X, pPos.Y - fw.Pos.Y, pPos.Z - fw.Pos.Z);
+				}
+			}
+		}
+	}
+
+	override void PlayerDisconnected(PlayerEvent e)
+	{
+		int p = e.PlayerNumber;
+		if (wpnActors[p])
+		{
+			wpnActors[p].Destroy();
+			wpnActors[p] = null;
+		}
+	}
+}
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================

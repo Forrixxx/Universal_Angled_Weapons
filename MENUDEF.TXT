@@ -1,0 +1,389 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+AddOptionMenu "OptionsMenu"
+{
+	Submenu "Universal Angled Weapons by Forrixxx", "UAWMenu"
+}
+
+OptionMenu "UAWMenu"
+{
+	Title "Universal Angled Weapons Settings"
+	
+	Command "Reset All Settings to Default", "resetcvar uaw_hide_hud_weapon; resetcvar uaw_shoot_from_weapon; resetcvar uaw_slot_enable; resetcvar uaw_slot1_enable; resetcvar uaw_slot2_enable; resetcvar uaw_slot3_enable; resetcvar uaw_slot4_enable; resetcvar uaw_slot5_enable; resetcvar uaw_slot6_enable; resetcvar uaw_slot7_enable; resetcvar uaw_slot8_enable; resetcvar uaw_slot9_enable; resetcvar uaw_wpn_x_offset; resetcvar uaw_slot_x; resetcvar uaw_slot1_x; resetcvar uaw_slot2_x; resetcvar uaw_slot3_x; resetcvar uaw_slot4_x; resetcvar uaw_slot5_x; resetcvar uaw_slot6_x; resetcvar uaw_slot7_x; resetcvar uaw_slot8_x; resetcvar uaw_slot9_x; resetcvar uaw_wpn_z_offset; resetcvar uaw_slot_forward; resetcvar uaw_slot1_z; resetcvar uaw_slot2_z; resetcvar uaw_slot3_z; resetcvar uaw_slot4_z; resetcvar uaw_slot5_z; resetcvar uaw_slot6_z; resetcvar uaw_slot7_z; resetcvar uaw_slot8_z; resetcvar uaw_slot9_z; resetcvar uaw_wpn_y_offset; resetcvar uaw_slot_y; resetcvar uaw_slot1_y; resetcvar uaw_slot2_y; resetcvar uaw_slot3_y; resetcvar uaw_slot4_y; resetcvar uaw_slot5_y; resetcvar uaw_slot6_y; resetcvar uaw_slot7_y; resetcvar uaw_slot8_y; resetcvar uaw_slot9_y; resetcvar uaw_scale; resetcvar uaw_slot_scale; resetcvar uaw_slot1_scale; resetcvar uaw_slot2_scale; resetcvar uaw_slot3_scale; resetcvar uaw_slot4_scale; resetcvar uaw_slot5_scale; resetcvar uaw_slot6_scale; resetcvar uaw_slot7_scale; resetcvar uaw_slot8_scale; resetcvar uaw_slot9_scale; resetcvar uaw_eye_offset; resetcvar uaw_pitch_scale; resetcvar uaw_wpn_x_angle; resetcvar uaw_wpn_y_angle; resetcvar uaw_bob_damp; resetcvar uaw_fake_3d; resetcvar uaw_3d_thickness; resetcvar uaw_slot_thickness; resetcvar uaw_slot1_thick; resetcvar uaw_slot2_thick; resetcvar uaw_slot3_thick; resetcvar uaw_slot4_thick; resetcvar uaw_slot5_thick; resetcvar uaw_slot6_thick; resetcvar uaw_slot7_thick; resetcvar uaw_slot8_thick; resetcvar uaw_slot9_thick; resetcvar uaw_prj_z_offset; resetcvar uaw_prj_x_offset; resetcvar uaw_prj_y_offset; resetcvar uaw_recoil_kick; resetcvar uaw_recoil_pitch; resetcvar uaw_recoil_speed; resetcvar uaw_recoil_delay; resetcvar uaw_slot_recoil; resetcvar uaw_slot1_kick; resetcvar uaw_slot1_pitch; resetcvar uaw_slot2_kick; resetcvar uaw_slot2_pitch; resetcvar uaw_slot3_kick; resetcvar uaw_slot3_pitch; resetcvar uaw_slot4_kick; resetcvar uaw_slot4_pitch; resetcvar uaw_slot5_kick; resetcvar uaw_slot5_pitch; resetcvar uaw_slot6_kick; resetcvar uaw_slot6_pitch; resetcvar uaw_slot7_kick; resetcvar uaw_slot7_pitch; resetcvar uaw_slot8_kick; resetcvar uaw_slot8_pitch; resetcvar uaw_slot9_kick; resetcvar uaw_slot9_pitch; resetcvar uaw_switch_anim; resetcvar uaw_reload_anim; resetcvar uaw_switch_speed; resetcvar uaw_switch_drop; resetcvar uaw_switch_pitch; resetcvar uaw_flip_x; resetcvar uaw_flip_y; resetcvar uaw_slot_flip; resetcvar uaw_slot1_flip_x; resetcvar uaw_slot1_flip_y; resetcvar uaw_slot2_flip_x; resetcvar uaw_slot2_flip_y; resetcvar uaw_slot3_flip_x; resetcvar uaw_slot3_flip_y; resetcvar uaw_slot4_flip_x; resetcvar uaw_slot4_flip_y; resetcvar uaw_slot5_flip_x; resetcvar uaw_slot5_flip_y; resetcvar uaw_slot6_flip_x; resetcvar uaw_slot6_flip_y; resetcvar uaw_slot7_flip_x; resetcvar uaw_slot7_flip_y; resetcvar uaw_slot8_flip_x; resetcvar uaw_slot8_flip_y; resetcvar uaw_slot9_flip_x; resetcvar uaw_slot9_flip_y; resetcvar uaw_slot_x_angle; resetcvar uaw_slot1_x_angle; resetcvar uaw_slot2_x_angle; resetcvar uaw_slot3_x_angle; resetcvar uaw_slot4_x_angle; resetcvar uaw_slot5_x_angle; resetcvar uaw_slot6_x_angle; resetcvar uaw_slot7_x_angle; resetcvar uaw_slot8_x_angle; resetcvar uaw_slot9_x_angle; resetcvar uaw_slot_y_angle; resetcvar uaw_slot1_y_angle; resetcvar uaw_slot2_y_angle; resetcvar uaw_slot3_y_angle; resetcvar uaw_slot4_y_angle; resetcvar uaw_slot5_y_angle; resetcvar uaw_slot6_y_angle; resetcvar uaw_slot7_y_angle; resetcvar uaw_slot8_y_angle; resetcvar uaw_slot9_y_angle; resetcvar uaw_slot_prj_x; resetcvar uaw_slot1_prj_x; resetcvar uaw_slot2_prj_x; resetcvar uaw_slot3_prj_x; resetcvar uaw_slot4_prj_x; resetcvar uaw_slot5_prj_x; resetcvar uaw_slot6_prj_x; resetcvar uaw_slot7_prj_x; resetcvar uaw_slot8_prj_x; resetcvar uaw_slot9_prj_x; resetcvar uaw_slot_prj_y; resetcvar uaw_slot1_prj_y; resetcvar uaw_slot2_prj_y; resetcvar uaw_slot3_prj_y; resetcvar uaw_slot4_prj_y; resetcvar uaw_slot5_prj_y; resetcvar uaw_slot6_prj_y; resetcvar uaw_slot7_prj_y; resetcvar uaw_slot8_prj_y; resetcvar uaw_slot9_prj_y; resetcvar uaw_slot_prj_z; resetcvar uaw_slot1_prj_z; resetcvar uaw_slot2_prj_z; resetcvar uaw_slot3_prj_z; resetcvar uaw_slot4_prj_z; resetcvar uaw_slot5_prj_z; resetcvar uaw_slot6_prj_z; resetcvar uaw_slot7_prj_z; resetcvar uaw_slot8_prj_z; resetcvar uaw_slot9_prj_z"
+	StaticText ""
+	Submenu "Main Settings", "UAWMainMenu"
+	Submenu "Slot Enable Settings", "UAWSlotEnableMenu"
+	Submenu "Horizontal (X) Offset Settings", "UAWHorizontalOffsetMenu"
+	Submenu "Vertical (Y) Offset Settings", "UAWVerticalOffsetMenu"
+	Submenu "Distance (Z) Offset Settings", "UAWDistanceMenu"
+	Submenu "Horizontal (X) Angle Settings", "UAWHorizontalAngleMenu"
+	Submenu "Vertical (Y) Angle Settings", "UAWVerticalAngleMenu"
+	Submenu "Projectile Horizontal (X) Offset Settings", "UAWProjectileXMenu"
+	Submenu "Projectile Vertical (Y) Offset Settings", "UAWProjectileYMenu"
+	Submenu "Projectile Distance (Z) Offset Settings", "UAWProjectileZMenu"
+	Submenu "Scale Settings", "UAWScaleMenu"
+	Submenu "Fake 3D Settings", "UAWFake3DMenu"
+	Submenu "Recoil Settings", "UAWRecoilMenu"
+	Submenu "Flip Settings", "UAWFlipMenu"
+}
+
+OptionMenu "UAWMainMenu"
+{
+	Title "Main Settings"
+	
+	Command "Reset Main Settings to Default", "resetcvar uaw_hide_hud_weapon; resetcvar uaw_shoot_from_weapon; resetcvar uaw_wpn_x_offset; resetcvar uaw_wpn_y_offset; resetcvar uaw_eye_offset; resetcvar uaw_pitch_scale; resetcvar uaw_wpn_x_angle; resetcvar uaw_wpn_y_angle; resetcvar uaw_bob_damp; resetcvar uaw_scale; resetcvar uaw_prj_z_offset; resetcvar uaw_prj_x_offset; resetcvar uaw_prj_y_offset; resetcvar uaw_switch_anim; resetcvar uaw_reload_anim; resetcvar uaw_switch_speed; resetcvar uaw_switch_drop; resetcvar uaw_switch_pitch; resetcvar uaw_wpn_z_offset; resetcvar uaw_3d_thickness; resetcvar uaw_recoil_kick; resetcvar uaw_recoil_pitch; resetcvar uaw_flip_x; resetcvar uaw_flip_y"
+	StaticText ""
+
+	Option "Hide Original Weapons? ", "uaw_hide_hud_weapon", "OnOff"
+	Slider "Default Weapon Horizontal (X) Offset: ", "uaw_wpn_x_offset", -40, 40, 1, 0
+	Slider "Default Weapon Vertical (Y) Offset: ", "uaw_wpn_y_offset", -40, 40, 1, 0
+	Slider "Default Weapon Distance (Z) Offset: ", "uaw_wpn_z_offset", -40, 40, 1, 0
+	Slider "Eye Height Offset: ", "uaw_eye_offset", -30.0, 30.0, 0.5, 1
+	Slider "Pitch Correction: ", "uaw_pitch_scale", 0.5, 1.5, 0.1, 1
+	Slider "Horizontal (X) Angle: ", "uaw_wpn_x_angle", -90, 90, 1, 0
+	Slider "Vertical (Y) Angle: ", "uaw_wpn_y_angle", -90, 90, 1, 0
+	Slider "Bob Damping: ", "uaw_bob_damp", 0.0, 1.0, 0.05, 2
+	Slider "Default Weapon Scale: ", "uaw_scale", 0.1, 2.0, 0.01, 2
+
+	StaticText ""
+	
+	Option "Shoot From Weapon? ", "uaw_shoot_from_weapon", "OnOff"
+	Slider "Default Projectile Horizontal (X) Offset: ", "uaw_prj_x_offset", -20.0, 20.0, 0.25, 2
+	Slider "Default Projectile Vertical (Y) Offset: ", "uaw_prj_y_offset", -15.0, 15.0, 0.5, 1
+	Slider "Default Projectile Distance (Z) Offset: ", "uaw_prj_z_offset", -10.0, 10.0, 0.05, 2
+
+	StaticText ""
+	
+	Option "Switch Animation? ", "uaw_switch_anim", "OnOff"
+	Option "Reload Animation? ", "uaw_reload_anim", "OnOff"
+	Slider "Switch Speed", "uaw_switch_speed", 0.05, 0.5, 0.01, 2
+	Slider "Switch Drop Height", "uaw_switch_drop", 5, 40, 1, 0
+	Slider "Switch Tilt Angle", "uaw_switch_pitch", 0, 90, 1, 0
+	
+	StaticText ""
+	
+	Slider "Default 3D Thickness: ", "uaw_3d_thickness", 0.05, 1.0, 0.01, 2
+	Slider "Default Recoil Kickback", "uaw_recoil_kick", 0.0, 40.0, 0.5, 1
+	Slider "Default Recoil Pitch", "uaw_recoil_pitch", 0, 45, 1, 0
+	Option "Default Flip Horizontal? ", "uaw_flip_x", "OnOff"
+	Option "Default Flip Vertical? ", "uaw_flip_y", "OnOff"
+}
+
+OptionMenu "UAWSlotEnableMenu"
+{
+	Title "Slot Enable Settings"
+
+	Command "Reset Slot Enable Settings", "resetcvar uaw_slot_enable; resetcvar uaw_slot1_enable; resetcvar uaw_slot2_enable; resetcvar uaw_slot3_enable; resetcvar uaw_slot4_enable; resetcvar uaw_slot5_enable; resetcvar uaw_slot6_enable; resetcvar uaw_slot7_enable; resetcvar uaw_slot8_enable; resetcvar uaw_slot9_enable"
+	StaticText ""
+
+	Option "Individual Mod Enable? ", "uaw_slot_enable", "OnOff"
+	StaticText ""
+	Option "Enable Slot 1? ", "uaw_slot1_enable", "OnOff"
+	Option "Enable Slot 2? ", "uaw_slot2_enable", "OnOff"
+	Option "Enable Slot 3? ", "uaw_slot3_enable", "OnOff"
+	Option "Enable Slot 4? ", "uaw_slot4_enable", "OnOff"
+	Option "Enable Slot 5? ", "uaw_slot5_enable", "OnOff"
+	Option "Enable Slot 6? ", "uaw_slot6_enable", "OnOff"
+	Option "Enable Slot 7? ", "uaw_slot7_enable", "OnOff"
+	Option "Enable Slot 8? ", "uaw_slot8_enable", "OnOff"
+	Option "Enable Slot 9? ", "uaw_slot9_enable", "OnOff"
+}
+
+OptionMenu "UAWHorizontalOffsetMenu"
+{
+	Title "Horizontal Offset Settings"
+
+	Command "Reset Horizontal Offset Settings", "resetcvar uaw_wpn_x_offset; resetcvar uaw_slot_x; resetcvar uaw_slot1_x; resetcvar uaw_slot2_x; resetcvar uaw_slot3_x; resetcvar uaw_slot4_x; resetcvar uaw_slot5_x; resetcvar uaw_slot6_x; resetcvar uaw_slot7_x; resetcvar uaw_slot8_x; resetcvar uaw_slot9_x"
+	StaticText ""
+
+	Slider "Default Horizontal Offset: ", "uaw_wpn_x_offset", -40, 40, 1, 0
+	Option "Individual Slot Horizontal? ", "uaw_slot_x", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Horizontal (X) Offset: ", "uaw_slot1_x", -40, 40, 1, 0
+	Slider "Slot 2 Horizontal (X) Offset: ", "uaw_slot2_x", -40, 40, 1, 0
+	Slider "Slot 3 Horizontal (X) Offset: ", "uaw_slot3_x", -40, 40, 1, 0
+	Slider "Slot 4 Horizontal (X) Offset: ", "uaw_slot4_x", -40, 40, 1, 0
+	Slider "Slot 5 Horizontal (X) Offset: ", "uaw_slot5_x", -40, 40, 1, 0
+	Slider "Slot 6 Horizontal (X) Offset: ", "uaw_slot6_x", -40, 40, 1, 0
+	Slider "Slot 7 Horizontal (X) Offset: ", "uaw_slot7_x", -40, 40, 1, 0
+	Slider "Slot 8 Horizontal (X) Offset: ", "uaw_slot8_x", -40, 40, 1, 0
+	Slider "Slot 9 Horizontal (X) Offset: ", "uaw_slot9_x", -40, 40, 1, 0
+}
+
+OptionMenu "UAWVerticalOffsetMenu"
+{
+	Title "Vertical Offset Settings"
+
+	Command "Reset Vertical Offset Settings", "resetcvar uaw_wpn_y_offset; resetcvar uaw_slot_y; resetcvar uaw_slot1_y; resetcvar uaw_slot2_y; resetcvar uaw_slot3_y; resetcvar uaw_slot4_y; resetcvar uaw_slot5_y; resetcvar uaw_slot6_y; resetcvar uaw_slot7_y; resetcvar uaw_slot8_y; resetcvar uaw_slot9_y"
+	StaticText ""
+
+	Slider "Default Vertical Offset: ", "uaw_wpn_y_offset", -40, 40, 1, 0
+	Option "Individual Slot Vertical? ", "uaw_slot_y", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Vertical (Y) Offset: ", "uaw_slot1_y", -40, 40, 1, 0
+	Slider "Slot 2 Vertical (Y) Offset: ", "uaw_slot2_y", -40, 40, 1, 0
+	Slider "Slot 3 Vertical (Y) Offset: ", "uaw_slot3_y", -40, 40, 1, 0
+	Slider "Slot 4 Vertical (Y) Offset: ", "uaw_slot4_y", -40, 40, 1, 0
+	Slider "Slot 5 Vertical (Y) Offset: ", "uaw_slot5_y", -40, 40, 1, 0
+	Slider "Slot 6 Vertical (Y) Offset: ", "uaw_slot6_y", -40, 40, 1, 0
+	Slider "Slot 7 Vertical (Y) Offset: ", "uaw_slot7_y", -40, 40, 1, 0
+	Slider "Slot 8 Vertical (Y) Offset: ", "uaw_slot8_y", -40, 40, 1, 0
+	Slider "Slot 9 Vertical (Y) Offset: ", "uaw_slot9_y", -40, 40, 1, 0
+}
+
+OptionMenu "UAWDistanceMenu"
+{
+	Title "Distance Offset Settings"
+
+	Command "Reset Distance Offset Settings", "resetcvar uaw_wpn_z_offset; resetcvar uaw_slot_forward; resetcvar uaw_slot1_z; resetcvar uaw_slot2_z; resetcvar uaw_slot3_z; resetcvar uaw_slot4_z; resetcvar uaw_slot5_z; resetcvar uaw_slot6_z; resetcvar uaw_slot7_z; resetcvar uaw_slot8_z; resetcvar uaw_slot9_z"
+	StaticText ""
+
+	Slider "Default Distance Offset: ", "uaw_wpn_z_offset", -40, 40, 1, 0
+	Option "Individual Slot Distance? ", "uaw_slot_forward", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Distance (Z) Offset: ", "uaw_slot1_z", -40, 40, 1, 0
+	Slider "Slot 2 Distance (Z) Offset: ", "uaw_slot2_z", -40, 40, 1, 0
+	Slider "Slot 3 Distance (Z) Offset: ", "uaw_slot3_z", -40, 40, 1, 0
+	Slider "Slot 4 Distance (Z) Offset: ", "uaw_slot4_z", -40, 40, 1, 0
+	Slider "Slot 5 Distance (Z) Offset: ", "uaw_slot5_z", -40, 40, 1, 0
+	Slider "Slot 6 Distance (Z) Offset: ", "uaw_slot6_z", -40, 40, 1, 0
+	Slider "Slot 7 Distance (Z) Offset: ", "uaw_slot7_z", -40, 40, 1, 0
+	Slider "Slot 8 Distance (Z) Offset: ", "uaw_slot8_z", -40, 40, 1, 0
+	Slider "Slot 9 Distance (Z) Offset: ", "uaw_slot9_z", -40, 40, 1, 0
+}
+
+OptionMenu "UAWHorizontalAngleMenu"
+{
+	Title "Horizontal (X) Angle Settings"
+
+	Command "Reset Horizontal Angle Settings", "resetcvar uaw_wpn_x_angle; resetcvar uaw_slot_x_angle; resetcvar uaw_slot1_x_angle; resetcvar uaw_slot2_x_angle; resetcvar uaw_slot3_x_angle; resetcvar uaw_slot4_x_angle; resetcvar uaw_slot5_x_angle; resetcvar uaw_slot6_x_angle; resetcvar uaw_slot7_x_angle; resetcvar uaw_slot8_x_angle; resetcvar uaw_slot9_x_angle"
+	StaticText ""
+
+	Slider "Default Horizontal (X) Angle: ", "uaw_wpn_x_angle", -90, 90, 1, 0
+	Option "Individual Slot Horizontal Angle? ", "uaw_slot_x_angle", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Horizontal (X) Angle: ", "uaw_slot1_x_angle", -90, 90, 1, 0
+	Slider "Slot 2 Horizontal (X) Angle: ", "uaw_slot2_x_angle", -90, 90, 1, 0
+	Slider "Slot 3 Horizontal (X) Angle: ", "uaw_slot3_x_angle", -90, 90, 1, 0
+	Slider "Slot 4 Horizontal (X) Angle: ", "uaw_slot4_x_angle", -90, 90, 1, 0
+	Slider "Slot 5 Horizontal (X) Angle: ", "uaw_slot5_x_angle", -90, 90, 1, 0
+	Slider "Slot 6 Horizontal (X) Angle: ", "uaw_slot6_x_angle", -90, 90, 1, 0
+	Slider "Slot 7 Horizontal (X) Angle: ", "uaw_slot7_x_angle", -90, 90, 1, 0
+	Slider "Slot 8 Horizontal (X) Angle: ", "uaw_slot8_x_angle", -90, 90, 1, 0
+	Slider "Slot 9 Horizontal (X) Angle: ", "uaw_slot9_x_angle", -90, 90, 1, 0
+}
+
+OptionMenu "UAWVerticalAngleMenu"
+{
+	Title "Vertical (Y) Angle Settings"
+
+	Command "Reset Vertical Angle Settings", "resetcvar uaw_wpn_y_angle; resetcvar uaw_slot_y_angle; resetcvar uaw_slot1_y_angle; resetcvar uaw_slot2_y_angle; resetcvar uaw_slot3_y_angle; resetcvar uaw_slot4_y_angle; resetcvar uaw_slot5_y_angle; resetcvar uaw_slot6_y_angle; resetcvar uaw_slot7_y_angle; resetcvar uaw_slot8_y_angle; resetcvar uaw_slot9_y_angle"
+	StaticText ""
+
+	Slider "Default Vertical (Y) Angle: ", "uaw_wpn_y_angle", -90, 90, 1, 0
+	Option "Individual Slot Vertical Angle? ", "uaw_slot_y_angle", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Vertical (Y) Angle: ", "uaw_slot1_y_angle", -90, 90, 1, 0
+	Slider "Slot 2 Vertical (Y) Angle: ", "uaw_slot2_y_angle", -90, 90, 1, 0
+	Slider "Slot 3 Vertical (Y) Angle: ", "uaw_slot3_y_angle", -90, 90, 1, 0
+	Slider "Slot 4 Vertical (Y) Angle: ", "uaw_slot4_y_angle", -90, 90, 1, 0
+	Slider "Slot 5 Vertical (Y) Angle: ", "uaw_slot5_y_angle", -90, 90, 1, 0
+	Slider "Slot 6 Vertical (Y) Angle: ", "uaw_slot6_y_angle", -90, 90, 1, 0
+	Slider "Slot 7 Vertical (Y) Angle: ", "uaw_slot7_y_angle", -90, 90, 1, 0
+	Slider "Slot 8 Vertical (Y) Angle: ", "uaw_slot8_y_angle", -90, 90, 1, 0
+	Slider "Slot 9 Vertical (Y) Angle: ", "uaw_slot9_y_angle", -90, 90, 1, 0
+}
+
+OptionMenu "UAWProjectileXMenu"
+{
+	Title "Projectile Horizontal (X) Offset Settings"
+
+	Command "Reset Projectile Horizontal Offset", "resetcvar uaw_prj_x_offset; resetcvar uaw_slot_prj_x; resetcvar uaw_slot1_prj_x; resetcvar uaw_slot2_prj_x; resetcvar uaw_slot3_prj_x; resetcvar uaw_slot4_prj_x; resetcvar uaw_slot5_prj_x; resetcvar uaw_slot6_prj_x; resetcvar uaw_slot7_prj_x; resetcvar uaw_slot8_prj_x; resetcvar uaw_slot9_prj_x"
+	StaticText ""
+
+	Slider "Default Projectile Horizontal (X) Offset: ", "uaw_prj_x_offset", -20.0, 20.0, 0.25, 2
+	Option "Individual Slot Projectile X? ", "uaw_slot_prj_x", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Projectile Horizontal (X) Offset: ", "uaw_slot1_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 2 Projectile Horizontal (X) Offset: ", "uaw_slot2_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 3 Projectile Horizontal (X) Offset: ", "uaw_slot3_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 4 Projectile Horizontal (X) Offset: ", "uaw_slot4_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 5 Projectile Horizontal (X) Offset: ", "uaw_slot5_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 6 Projectile Horizontal (X) Offset: ", "uaw_slot6_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 7 Projectile Horizontal (X) Offset: ", "uaw_slot7_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 8 Projectile Horizontal (X) Offset: ", "uaw_slot8_prj_x", -20.0, 20.0, 0.25, 2
+	Slider "Slot 9 Projectile Horizontal (X) Offset: ", "uaw_slot9_prj_x", -20.0, 20.0, 0.25, 2
+}
+
+OptionMenu "UAWProjectileYMenu"
+{
+	Title "Projectile Vertical (Y) Offset Settings"
+
+	Command "Reset Projectile Vertical Offset", "resetcvar uaw_prj_y_offset; resetcvar uaw_slot_prj_y; resetcvar uaw_slot1_prj_y; resetcvar uaw_slot2_prj_y; resetcvar uaw_slot3_prj_y; resetcvar uaw_slot4_prj_y; resetcvar uaw_slot5_prj_y; resetcvar uaw_slot6_prj_y; resetcvar uaw_slot7_prj_y; resetcvar uaw_slot8_prj_y; resetcvar uaw_slot9_prj_y"
+	StaticText ""
+
+	Slider "Default Projectile Vertical (Y) Offset: ", "uaw_prj_y_offset", -15.0, 15.0, 0.5, 1
+	Option "Individual Slot Projectile Y? ", "uaw_slot_prj_y", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Projectile Vertical (Y) Offset: ", "uaw_slot1_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 2 Projectile Vertical (Y) Offset: ", "uaw_slot2_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 3 Projectile Vertical (Y) Offset: ", "uaw_slot3_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 4 Projectile Vertical (Y) Offset: ", "uaw_slot4_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 5 Projectile Vertical (Y) Offset: ", "uaw_slot5_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 6 Projectile Vertical (Y) Offset: ", "uaw_slot6_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 7 Projectile Vertical (Y) Offset: ", "uaw_slot7_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 8 Projectile Vertical (Y) Offset: ", "uaw_slot8_prj_y", -15.0, 15.0, 0.5, 1
+	Slider "Slot 9 Projectile Vertical (Y) Offset: ", "uaw_slot9_prj_y", -15.0, 15.0, 0.5, 1
+}
+
+OptionMenu "UAWProjectileZMenu"
+{
+	Title "Projectile Distance (Z) Offset Settings"
+
+	Command "Reset Projectile Distance Offset", "resetcvar uaw_prj_z_offset; resetcvar uaw_slot_prj_z; resetcvar uaw_slot1_prj_z; resetcvar uaw_slot2_prj_z; resetcvar uaw_slot3_prj_z; resetcvar uaw_slot4_prj_z; resetcvar uaw_slot5_prj_z; resetcvar uaw_slot6_prj_z; resetcvar uaw_slot7_prj_z; resetcvar uaw_slot8_prj_z; resetcvar uaw_slot9_prj_z"
+	StaticText ""
+
+	Slider "Default Projectile Distance (Z) Offset: ", "uaw_prj_z_offset", -10.0, 10.0, 0.05, 2
+	Option "Individual Slot Projectile Z? ", "uaw_slot_prj_z", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Projectile Distance (Z) Offset: ", "uaw_slot1_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 2 Projectile Distance (Z) Offset: ", "uaw_slot2_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 3 Projectile Distance (Z) Offset: ", "uaw_slot3_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 4 Projectile Distance (Z) Offset: ", "uaw_slot4_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 5 Projectile Distance (Z) Offset: ", "uaw_slot5_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 6 Projectile Distance (Z) Offset: ", "uaw_slot6_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 7 Projectile Distance (Z) Offset: ", "uaw_slot7_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 8 Projectile Distance (Z) Offset: ", "uaw_slot8_prj_z", -10.0, 10.0, 0.05, 2
+	Slider "Slot 9 Projectile Distance (Z) Offset: ", "uaw_slot9_prj_z", -10.0, 10.0, 0.05, 2
+}
+
+OptionMenu "UAWScaleMenu"
+{
+	Title "Scale Settings"
+
+	Command "Reset Scale Settings", "resetcvar uaw_scale; resetcvar uaw_slot_scale; resetcvar uaw_slot1_scale; resetcvar uaw_slot2_scale; resetcvar uaw_slot3_scale; resetcvar uaw_slot4_scale; resetcvar uaw_slot5_scale; resetcvar uaw_slot6_scale; resetcvar uaw_slot7_scale; resetcvar uaw_slot8_scale; resetcvar uaw_slot9_scale"
+	StaticText ""
+
+	Slider "Default Weapon Scale: ", "uaw_scale", 0.1, 2.0, 0.01, 2
+	Option "Individual Slot Scale? ", "uaw_slot_scale", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Scale: ", "uaw_slot1_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 2 Scale: ", "uaw_slot2_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 3 Scale: ", "uaw_slot3_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 4 Scale: ", "uaw_slot4_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 5 Scale: ", "uaw_slot5_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 6 Scale: ", "uaw_slot6_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 7 Scale: ", "uaw_slot7_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 8 Scale: ", "uaw_slot8_scale", 0.1, 2.0, 0.01, 2
+	Slider "Slot 9 Scale: ", "uaw_slot9_scale", 0.1, 2.0, 0.01, 2
+}
+
+OptionMenu "UAWFake3DMenu"
+{
+	Title "Fake 3D Settings"
+
+	Command "Reset Fake 3D Settings", "resetcvar uaw_fake_3d; resetcvar uaw_3d_thickness; resetcvar uaw_slot_thickness; resetcvar uaw_slot1_thick; resetcvar uaw_slot2_thick; resetcvar uaw_slot3_thick; resetcvar uaw_slot4_thick; resetcvar uaw_slot5_thick; resetcvar uaw_slot6_thick; resetcvar uaw_slot7_thick; resetcvar uaw_slot8_thick; resetcvar uaw_slot9_thick"
+	StaticText ""
+
+	Option "Fake 3D? ", "uaw_fake_3d", "OnOff"
+	Slider "Default 3D Thickness: ", "uaw_3d_thickness", 0.05, 1.0, 0.01, 2
+	Option "Individual Thickness? ", "uaw_slot_thickness", "OnOff"
+	StaticText ""
+	Slider "Slot 1 Thickness: ", "uaw_slot1_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 2 Thickness: ", "uaw_slot2_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 3 Thickness: ", "uaw_slot3_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 4 Thickness: ", "uaw_slot4_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 5 Thickness: ", "uaw_slot5_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 6 Thickness: ", "uaw_slot6_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 7 Thickness: ", "uaw_slot7_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 8 Thickness: ", "uaw_slot8_thick", 0.05, 1.0, 0.01, 2
+	Slider "Slot 9 Thickness: ", "uaw_slot9_thick", 0.05, 1.0, 0.01, 2
+}
+
+OptionMenu "UAWRecoilMenu"
+{
+	Title "Recoil Settings"
+
+	Command "Reset Recoil Settings", "resetcvar uaw_recoil_kick; resetcvar uaw_recoil_pitch; resetcvar uaw_recoil_speed; resetcvar uaw_recoil_delay; resetcvar uaw_slot_recoil; resetcvar uaw_slot1_kick; resetcvar uaw_slot1_pitch; resetcvar uaw_slot2_kick; resetcvar uaw_slot2_pitch; resetcvar uaw_slot3_kick; resetcvar uaw_slot3_pitch; resetcvar uaw_slot4_kick; resetcvar uaw_slot4_pitch; resetcvar uaw_slot5_kick; resetcvar uaw_slot5_pitch; resetcvar uaw_slot6_kick; resetcvar uaw_slot6_pitch; resetcvar uaw_slot7_kick; resetcvar uaw_slot7_pitch; resetcvar uaw_slot8_kick; resetcvar uaw_slot8_pitch; resetcvar uaw_slot9_kick; resetcvar uaw_slot9_pitch"
+	StaticText ""
+
+	Slider "Default Recoil Kickback", "uaw_recoil_kick", 0.0, 40.0, 0.5, 1
+	Slider "Default Recoil Pitch", "uaw_recoil_pitch", 0, 45, 1, 0
+	Slider "Recoil Recovery", "uaw_recoil_speed", 0.05, 1.0, 0.05, 2
+	Slider "Recoil Delay (Tics)", "uaw_recoil_delay", 0, 15, 1, 0
+	Option "Slot-Based Recoil? ", "uaw_slot_recoil", "OnOff"
+
+	StaticText ""
+	Slider "Slot 1 Kickback: ", "uaw_slot1_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 1 Pitch: ", "uaw_slot1_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 2 Kickback: ", "uaw_slot2_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 2 Pitch: ", "uaw_slot2_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 3 Kickback: ", "uaw_slot3_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 3 Pitch: ", "uaw_slot3_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 4 Kickback: ", "uaw_slot4_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 4 Pitch: ", "uaw_slot4_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 5 Kickback: ", "uaw_slot5_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 5 Pitch: ", "uaw_slot5_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 6 Kickback: ", "uaw_slot6_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 6 Pitch: ", "uaw_slot6_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 7 Kickback: ", "uaw_slot7_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 7 Pitch: ", "uaw_slot7_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 8 Kickback: ", "uaw_slot8_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 8 Pitch: ", "uaw_slot8_pitch", 0, 45, 1, 0
+	StaticText ""
+	Slider "Slot 9 Kickback: ", "uaw_slot9_kick", 0.0, 40.0, 0.5, 1
+	Slider "Slot 9 Pitch: ", "uaw_slot9_pitch", 0, 45, 1, 0
+}
+
+OptionMenu "UAWFlipMenu"
+{
+	Title "Flip Settings"
+
+	Command "Reset Flip Settings", "resetcvar uaw_flip_x; resetcvar uaw_flip_y; resetcvar uaw_slot_flip; resetcvar uaw_slot1_flip_x; resetcvar uaw_slot1_flip_y; resetcvar uaw_slot2_flip_x; resetcvar uaw_slot2_flip_y; resetcvar uaw_slot3_flip_x; resetcvar uaw_slot3_flip_y; resetcvar uaw_slot4_flip_x; resetcvar uaw_slot4_flip_y; resetcvar uaw_slot5_flip_x; resetcvar uaw_slot5_flip_y; resetcvar uaw_slot6_flip_x; resetcvar uaw_slot6_flip_y; resetcvar uaw_slot7_flip_x; resetcvar uaw_slot7_flip_y; resetcvar uaw_slot8_flip_x; resetcvar uaw_slot8_flip_y; resetcvar uaw_slot9_flip_x; resetcvar uaw_slot9_flip_y"
+	StaticText ""
+
+	Option "Default Flip Horizontal? ", "uaw_flip_x", "OnOff"
+	Option "Default Flip Vertical? ", "uaw_flip_y", "OnOff"
+	Option "Slot-Based Flip? ", "uaw_slot_flip", "OnOff"
+
+	StaticText ""
+	Option "Slot 1 Flip Horizontal? ", "uaw_slot1_flip_x", "OnOff"
+	Option "Slot 1 Flip Vertical? ", "uaw_slot1_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 2 Flip Horizontal? ", "uaw_slot2_flip_x", "OnOff"
+	Option "Slot 2 Flip Vertical? ", "uaw_slot2_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 3 Flip Horizontal? ", "uaw_slot3_flip_x", "OnOff"
+	Option "Slot 3 Flip Vertical? ", "uaw_slot3_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 4 Flip Horizontal? ", "uaw_slot4_flip_x", "OnOff"
+	Option "Slot 4 Flip Vertical? ", "uaw_slot4_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 5 Flip Horizontal? ", "uaw_slot5_flip_x", "OnOff"
+	Option "Slot 5 Flip Vertical? ", "uaw_slot5_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 6 Flip Horizontal? ", "uaw_slot6_flip_x", "OnOff"
+	Option "Slot 6 Flip Vertical? ", "uaw_slot6_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 7 Flip Horizontal? ", "uaw_slot7_flip_x", "OnOff"
+	Option "Slot 7 Flip Vertical? ", "uaw_slot7_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 8 Flip Horizontal? ", "uaw_slot8_flip_x", "OnOff"
+	Option "Slot 8 Flip Vertical? ", "uaw_slot8_flip_y", "OnOff"
+	StaticText ""
+	Option "Slot 9 Flip Horizontal? ", "uaw_slot9_flip_x", "OnOff"
+	Option "Slot 9 Flip Vertical? ", "uaw_slot9_flip_y", "OnOff"
+}
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
