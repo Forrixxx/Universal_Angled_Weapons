@@ -1,12 +1,16 @@
+Development Story
+
 Finally, the "third arm growing out of the center of your chest" problem is solved! I spent a long time testing all kinds of weapon packs, including angled ones, yet they were all just flat images drawn on the screen, and an abundance of voxel or 3D weapon packs practically doesn't exist, even in 2026. Many weapon packs look great, sure, but they end up breaking the game balance or ruining the atmosphere, and almost none of them offer flexible customization. I really wanted to come up with a universal solution to this problem...
 
 Then an unexpected and simple idea hit me: what if, instead of putting flat HUD drawings on the screen, we give the player the actual world pickup sprites of the weapons as they lie on the map? Those sprites look awesome, yet you only see them for a split second a couple of times per playthrough. By turning them into physical cutouts in the game world, you can easily adjust them in mid-air — move them around, scale them up or down, tilt them, and more!
 
 Before this, I spent several months studying tons of mods and building my own. In [my Serious Effects mod](https://github.com/Forrixxx/Serious_Effects), I figured out how to turn flat ground sprites into spinning physical cutouts, and I later used that same cutout mechanic in my first-person legs mod ([Immersive First Person](https://github.com/Forrixxx/Immersive_First_Person)). Around that time, my still-rough first-person weapon mod, the finished version of which you are looking at right now, suddenly came to life in a whole new way!
 
-The illusion of 3D depth is built by stacking 20 layers of these exact cutouts with a customizable spacing step between them. After testing this with plenty of weapon packs, I realized that this setup is more than enough for a convincing, realistic effect. Of course, true voxel models might look better, but someone has to craft them by hand for every single weapon pack, which takes a ton of time and effort. Stacking the existing pickup sprites, on the other hand, is a truly universal, vanilla-friendly solution that works right out of the box!
+What This Mod Does
 
-Here is what the mod does: it dynamically aligns the weapon with your current view pitch, supports movement bobbing, and renders weapon switch and reload animations (if the weapon has one); projectiles and bullets actually fire straight from the weapon's muzzle toward your crosshair rather than spawning from the bottom center of the screen; and the weapon dynamically reacts to changes in the lighting and color of the sectors you stand on.
+It dynamically aligns the weapon with your current view pitch, supports movement bobbing, and renders weapon switch and reload animations (if the weapon has one); projectiles and bullets actually fire straight from the weapon's muzzle toward your crosshair rather than spawning from the bottom center of the screen; and the weapon dynamically reacts to changes in the lighting and color of the sectors you stand on.
+
+The illusion of 3D depth is built by stacking 20 layers of these exact cutouts with a customizable spacing step between them. After testing this with plenty of weapon packs, I realized that this setup is more than enough for a convincing, realistic effect. Of course, true voxel models might look better, but someone has to craft them by hand for every single weapon pack, which takes a ton of time and effort. Stacking the existing pickup sprites, on the other hand, is a truly universal, vanilla-friendly solution that works right out of the box!
 
 This minimod comes in handy for two main things:
 
@@ -16,7 +20,7 @@ This minimod comes in handy for two main things:
 
 The default settings are tuned strictly for vanilla Doom, so don't be afraid to experiment — use it with any Total Conversions and weapon packs (especially centered ones), and simply tweak the sliders to fit your setup!
 
-ATTENTION! Known issues & solutions!
+Attention! Known issues & solutions!
 
 - If a custom weapon lacks a valid weapon spawn sprite, it automatically falls back to its standard HUD sprite.
   
