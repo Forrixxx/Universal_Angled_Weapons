@@ -1,7 +1,3 @@
-Check the video description, it contains a lot of useful information and links!
-
-Turns your arsenal into angled fake-3D weapons with realistic behavior. Fine-tune everything in the options menu. Works with ANY IWADs and mods.
-
 Finally, the "third arm growing out of the center of your chest" problem is solved! I spent a long time testing all kinds of weapon packs, including angled ones, yet they were all just flat images drawn on the screen, and an abundance of voxel or 3D weapon packs practically doesn't exist, even in 2026. Many weapon packs look great, sure, but they end up breaking the game balance or ruining the atmosphere, and almost none of them offer flexible customization. I really wanted to come up with a universal solution to this problem...
 
 Then an unexpected and simple idea hit me: what if, instead of putting flat HUD drawings on the screen, we give the player the actual world pickup sprites of the weapons as they lie on the map? Those sprites look awesome, yet you only see them for a split second a couple of times per playthrough. By turning them into physical cutouts in the game world, you can easily adjust them in mid-air — move them around, scale them up or down, tilt them, and more!
